@@ -26,7 +26,8 @@ classifiers = [
 dependencies = [
     "typer>=0.9",
     "requests>=2.31",
-    "rich>=13.0",
+    "rich>=14.2",
+    "textual>=8.2,<9",
 ]
 
 [project.optional-dependencies]
@@ -41,7 +42,7 @@ dev = [
 ]
 
 [project.scripts]
-e3cli = "e3cli.cli:app"
+e3cli = "e3cli.cli:main"
 
 [tool.hatch.build.targets.wheel]
 packages = ["e3cli"]

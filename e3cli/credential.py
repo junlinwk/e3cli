@@ -213,6 +213,9 @@ def activate_profile(name: str) -> bool:
     if token_file.exists():
         TOKEN_FILE.write_text(token_file.read_text())
         TOKEN_FILE.chmod(0o600)
+    else:
+        # 沒有 token 就要清掉，否則會拿前一個帳號的 token 去連這個帳號的學校
+        TOKEN_FILE.unlink(missing_ok=True)
     # 套用此 profile 的 Moodle URL 到 config
     meta = load_profile_meta(name)
     if meta.get("moodle_url"):

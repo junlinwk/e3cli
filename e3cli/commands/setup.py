@@ -19,7 +19,6 @@ from e3cli.credential import list_profiles, save_credentials, save_profile_meta,
 from e3cli.i18n import set_lang, t
 
 console = Console()
-app = typer.Typer()
 
 BANNER = r"""
     _____ ____   _____ _      _____
@@ -358,7 +357,6 @@ def _offer_skill_install(lang: str) -> None:
         console.print(f"{marker} [bold]{tg.name}[/bold]: {msg}")
 
 
-@app.callback(invoke_without_command=True)
 def setup():
     """Re-run interactive setup wizard."""
     run_setup_wizard()

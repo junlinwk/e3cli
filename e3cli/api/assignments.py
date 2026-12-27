@@ -53,3 +53,12 @@ def save_submission(client: MoodleClient, assignid: int, draft_itemid: int, text
         params["plugindata[onlinetext_editor][format]"] = 1  # HTML
         params["plugindata[onlinetext_editor][itemid]"] = draft_itemid
     return client.call("mod_assign_save_submission", **params)
+
+
+def submit_for_grading(client: MoodleClient, assignid: int, accept_statement: bool = False) -> list:
+    """把草稿正式送出評分（作業有開「需按繳交」時才需要）。"""
+    return client.call(
+        "mod_assign_submit_for_grading",
+        assignmentid=assignid,
+        acceptsubmissionstatement=int(accept_statement),
+    )

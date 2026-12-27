@@ -67,8 +67,11 @@ The agent should:
 ### Step 4: Submit the assignment
 
 ```bash
-# Submit a single file
-e3cli submit <assignment-id> /path/to/completed/file.pdf
+# Preview only: exits with code 3 and sends nothing
+e3cli submit <assignment-id> /path/to/completed/file.pdf --json
+
+# After the user has seen the preview and agreed
+e3cli submit <assignment-id> /path/to/completed/file.pdf --json --yes
 
 # Submit multiple files
 e3cli submit <assignment-id> file1.pdf file2.zip
@@ -128,8 +131,9 @@ e3cli sync --quiet
 | `e3cli assignments --due-soon N` | Due within N days |
 | `e3cli download --course "X"` | Download course X materials |
 | `e3cli download --all` | Download all materials |
-| `e3cli submit ID file.pdf` | Submit assignment |
-| `e3cli i` | Interactive mode (DO NOT run from agent — TUI hangs) |
+| `e3cli grades -c "X"` / `e3cli quizzes` | Grades; quizzes and results |
+| `e3cli submit ID file.pdf` | Preview a submission (exit code 3); add `--yes` to send |
+| `e3cli`, `e3cli i` | Full-screen interface for the user (DO NOT run from agent) |
 | `e3cli login --refresh` | Refresh expired token (interactive — instruct user) |
 | `e3cli setup` | First-run wizard (interactive — instruct user) |
 | `e3cli skill install` | Install bundled SKILL.md into Claude / Codex / Gemini / Antigravity (`agy`) |

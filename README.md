@@ -41,7 +41,9 @@
 - **Messaging** — Send Moodle messages to course members
 - **Sync** — One command to pull everything new (materials + assignment status)
 - **Schedule** — Cron-based automatic sync
-- **Interactive TUI** — Full arrow-key interactive interface (`e3cli i`)
+- **Interactive TUI** — Full-screen interface for keyboard and mouse (just run `e3cli`)
+- **Grades / Quizzes** — See your grades, quiz attempts and results
+- **Scriptable** — Every query supports `--json`, with stable exit codes
 - **Bilingual** — Full Chinese/English support
 - **Multi-school** — Works with any Moodle instance (configurable semester format)
 - **AI Agent Skill** — Bundled SKILL.md installable into Claude Code / Codex CLI / Gemini CLI / Antigravity CLI (`agy`) (`e3cli skill install`)
@@ -122,7 +124,7 @@ e3cli assignments
 e3cli submit <assignment-id> homework.pdf
 
 # 6. Launch interactive mode
-e3cli i
+e3cli
 ```
 
 ---
@@ -166,6 +168,7 @@ View assignments with deadlines, submission status, descriptions, and attachment
 e3cli assignments                  # Current semester
 e3cli assignments --due-soon 7     # Due within 7 days
 e3cli assignments --all            # All semesters
+e3cli assignments --pending -c "OS"  # Unsubmitted ones in one course
 e3cli assignments --detail <ID>    # Full description + attachments for one assignment
 e3cli assignments --detail <ID> --download         # Also download its attachments
 e3cli assignments --detail <ID> --download -o DIR  # ...into a specific folder
@@ -182,7 +185,7 @@ e3cli download --course "OS"       # Fuzzy match by course name/code
 e3cli download --select            # Interactive course selection
 ```
 
-Files are saved to `~/e3-downloads/<course>/<section>/` by default. Already-downloaded files are skipped automatically (tracked via SQLite).
+Files are saved to `~/e3-downloads/<profile>/<course>/<section>/` by default. Already-downloaded files are skipped automatically (tracked via SQLite). If a teacher updates a file you have edited, the new version is saved next to it as `name (2).pdf`.
 
 ### `e3cli submit`
 
@@ -192,15 +195,25 @@ Upload and submit an assignment.
 e3cli submit <assignment-id> file1.pdf file2.zip
 e3cli submit <assignment-id> report.pdf --text "Some notes"
 e3cli submit <assignment-id> late-hw.pdf --force     # Submit past deadline
+e3cli submit <assignment-id> draft.pdf --draft       # Save as a draft only
+e3cli submit <assignment-id> report.pdf --yes        # Skip the confirmation
 ```
 
-Re-submitting to the same assignment ID will overwrite the previous submission.
+You see a preview and are asked before anything is sent. Without a terminal (scripts, AI agents) nothing is sent unless `--yes` is given. Re-submitting to the same assignment ID will overwrite the previous submission.
+
+### `e3cli grades` / `e3cli quizzes`
+
+```bash
+e3cli grades -c "OS"           # Your grades in a course
+e3cli quizzes                  # Quizzes, attempts and best grades (current semester)
+```
 
 ### `e3cli announcements`
 
 View course announcements.
 
 ```bash
+e3cli announcements                        # All current courses
 e3cli announcements -c "OS"                # List announcements
 e3cli announcements -c "OS" --detail <ID>  # View full content + attachments
 ```
@@ -221,6 +234,18 @@ Send a Moodle message to a user (recipient receives notification based on their 
 e3cli message <user-id> "Hello"    # Direct message
 e3cli message <user-id>            # Interactive multi-line input
 ```
+
+### JSON output and exit codes
+
+Add `--json` to `courses`, `assignments`, `grades`, `quizzes`, `announcements`, `members`, `download`, `sync`, `submit` or `message`.
+
+| Exit code | Meaning |
+|-----------|---------|
+| 0 | Success |
+| 1 | Failed (with `--json`: `{"error", "message"}`) |
+| 2 | Wrong usage |
+| 3 | Needs confirmation; nothing was sent. Run again with `--yes` |
+| 4 | Not logged in, or the token expired |
 
 ### `e3cli sync`
 
@@ -301,69 +326,28 @@ e3cli version
 
 ## Interactive Mode
 
-Launch with `e3cli i` for a full TUI experience with arrow-key navigation:
+Run `e3cli` with no arguments (or `e3cli i`) for a full-screen interface. It works with the keyboard and the mouse.
 
-```
-╭──────────────── e3cli v0.5.0 ────────────────╮
-│  王小明  |  114學年第2學期  |  6 courses      │
-╰──────────────────────────────────────────────╯
-
-────────────────── 主選單 ──────────────────────
-❯ 選擇課程 (114學年第2學期)
-  選擇課程 (所有學期)
-  作業
-  同步課程
-  離開
-
-↑↓ navigate  →/Enter select  ← back  / search
-────────────────────────────────────────────────
-```
-
-### Navigation
+| Page | What you get |
+|------|--------------|
+| **Overview** | What is due next, quizzes to take, latest announcements |
+| **Assignments** | Everything unsubmitted, coloured by how soon it is due; details, attachments, feedback, submit |
+| **Announcements** / **Quizzes** | Across all current courses |
+| **Sync files** | How many new files each course has, and how big they are, before you download anything |
+| **All courses** | Every semester |
+| **Profiles** | Switch, add, log in again, delete; different schools too |
+| **A course** | Tabs: Assignments, Materials, News, Grades, Quizzes, Members (send a message), About |
 
 | Key | Action |
 |-----|--------|
-| `↑` `↓` | Move selection |
-| `→` / `Enter` | Enter selected item |
-| `←` / `Esc` | Go back |
-| `/` or type | Search / filter |
-| `q` | Quit / back |
+| `↑` `↓`, `Enter` / `→`, `←` / `Esc` | Move, open, go back |
+| `1`–`7`, `[` `]` | Switch pages, switch tabs inside a course |
+| `/`, `r` | Search, reload |
+| `f`, `s` | Assignments: to do / all, submit |
+| `Space`, `a`, `d`, `c` | Materials: mark, mark all new, download, cancel |
+| `?`, `q` | Help, quit |
 
-### Profile Menu
-
-Select "Profile" from the main menu to:
-- **Switch** between profiles (auto-reloads with the new school's data)
-- **Edit** a profile (change Moodle URL, username, password)
-- **Delete** a profile (cannot delete the active one)
-- **Add** a new profile with a different school URL
-
-### Course Menu
-
-Enter a course to access:
-- **Course Intro** — View course description
-- **Materials** — Browse and download files (with download status)
-- **Assignments** — View with descriptions, attachments, submission status; submit or re-upload
-- **Announcements** — Read course announcements
-- **Members** — View member list, send messages directly
-- **Grades** — View grade items
-
-### Assignment Detail
-
-Select an assignment to see:
-- Full description (HTML rendered as text)
-- Attachment list with download
-- Currently submitted files
-- Submit (`s`) or Edit/re-upload (`e`) with tab-completion file picker
-- Shell mode (`!`) for terminal commands within the file picker
-
-### File Picker Features
-
-When submitting or re-uploading:
-- Shows current directory and file listing
-- **Tab completion** for file paths (like your shell)
-- **`!command`** to run a shell command (e.g., `!ls -la`)
-- **`!`** alone to enter interactive shell mode (type `exit` to return)
-- Confirmation prompt before uploading
+When submitting, pick from your recent files, browse folders, or drag a file into the terminal window. You always see a preview first, and nothing is sent until you confirm.
 
 ---
 
