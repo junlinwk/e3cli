@@ -84,7 +84,7 @@ e3cli skill uninstall              # remove
 
 - The token equals the user's login. Only send it to URLs that pass `MoodleClient.is_own_url`, and never print request URLs.
 - Use `L("中文", "English")` for one-off UI text; both languages are required.
-- A new runtime dependency must also be added to the `queue` list in `.github/workflows/release.yml`, or the Homebrew build will miss it.
+- Runtime dependencies (including indirect ones) must have a `py3-none-any` wheel; the release stops before updating Homebrew otherwise.
 
 ## Workflow: When a New Assignment is Detected
 
