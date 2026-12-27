@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from urllib.parse import urlsplit
+
 from e3cli.http import get_session_for_url
 
 
@@ -71,7 +73,17 @@ class MoodleClient:
 
         return data
 
+    def is_own_url(self, url: str) -> bool:
+        """是不是這個 Moodle 站台上的網址。token 等同登入，絕不能送到別的主機。"""
+        try:
+            a, b = urlsplit(url), urlsplit(self.base_url)
+            return (a.scheme, a.hostname, a.port) == (b.scheme, b.hostname, b.port)
+        except ValueError:  # 不合法的網址
+            return False
+
     def download_url(self, fileurl: str) -> str:
-        """為檔案 URL 附加 token 參數以供下載。"""
+        """為檔案 URL 附加 token 參數以供下載。只給自己的 Moodle，外部網址原樣返回。"""
+        if not self.is_own_url(fileurl):
+            return fileurl
         sep = "&" if "?" in fileurl else "?"
         return f"{fileurl}{sep}token={self.token}"

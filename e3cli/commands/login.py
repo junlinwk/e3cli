@@ -21,10 +21,8 @@ from e3cli.credential import (
 from e3cli.i18n import t
 
 console = Console()
-app = typer.Typer()
 
 
-@app.callback(invoke_without_command=True)
 def login(
     username: str = typer.Option(None, "--username", "-u", help=t("login.opt_username")),
     save_password: bool = typer.Option(False, "--save", "-s", help=t("login.opt_save")),

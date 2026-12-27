@@ -24,7 +24,6 @@ _STRINGS: dict[str, dict[str, str]] = {
     "cli.sync": {"zh": "全量同步", "en": "Full sync"},
     "cli.schedule": {"zh": "管理定時同步排程", "en": "Manage sync schedule"},
     "cli.setup": {"zh": "重新執行初始設定引導", "en": "Re-run setup wizard"},
-    "cli.version": {"zh": "顯示版本", "en": "Show version"},
 
     # === Login ===
     "login.prompt_user": {"zh": "帳號", "en": "Username"},
@@ -59,9 +58,7 @@ _STRINGS: dict[str, dict[str, str]] = {
     "logout.done": {"zh": "✓ 所有認證資料已安全清除。", "en": "✓ All credentials securely erased."},
 
     # === Courses ===
-    "courses.title": {"zh": "修課清單", "en": "Enrolled Courses"},
     "courses.col_id": {"zh": "ID", "en": "ID"},
-    "courses.col_code": {"zh": "課程代碼", "en": "Code"},
     "courses.col_name": {"zh": "課程名稱", "en": "Course Name"},
     "courses.empty": {"zh": "找不到任何課程。", "en": "No courses found."},
 
@@ -79,14 +76,11 @@ _STRINGS: dict[str, dict[str, str]] = {
     "assign.draft_status": {"zh": "草稿", "en": "Draft"},
     "assign.not_submitted": {"zh": "未繳交", "en": "Not submitted"},
     "assign.reopened": {"zh": "重新開放", "en": "Reopened"},
-    "assign.checking_status": {"zh": "正在查詢繳交狀態...", "en": "Checking submission status..."},
     "assign.opt_due_soon": {"zh": "只顯示 N 天內到期的作業", "en": "Show assignments due within N days"},
 
     # === Download ===
-    "dl.need_flag": {"zh": "請指定 --course 或 --all", "en": "Specify --course or --all"},
     "dl.no_match": {"zh": "找不到符合 '{q}' 的課程", "en": "No course matching '{q}'"},
     "dl.no_new": {"zh": "沒有新檔案", "en": "No new files"},
-    "dl.progress": {"zh": "下載中...", "en": "Downloading..."},
     "dl.done": {
         "zh": "✓ 完成！下載 {new} 個新檔案，略過 {skip} 個已存在的檔案。",
         "en": "✓ Done! Downloaded {new} new files, skipped {skip} existing.",
@@ -99,15 +93,6 @@ _STRINGS: dict[str, dict[str, str]] = {
     "dl.opt_all": {"zh": "下載所有課程的教材", "en": "Download all course materials"},
 
     # === Submit ===
-    "submit.not_found": {"zh": "檔案不存在: {f}", "en": "File not found: {f}"},
-    "submit.checking": {"zh": "檢查作業 #{id} 狀態...", "en": "Checking assignment #{id} status..."},
-    "submit.check_fail": {"zh": "✗ 無法取得作業資訊: {e}", "en": "✗ Cannot get assignment info: {e}"},
-    "submit.past_due": {
-        "zh": "✗ 作業已於 {dt} 截止。使用 --force 可強制提交。",
-        "en": "✗ Assignment was due {dt}. Use --force to submit anyway.",
-    },
-    "submit.uploading": {"zh": "上傳 {n} 個檔案...", "en": "Uploading {n} file(s)..."},
-    "submit.submitting": {"zh": "提交作業中...", "en": "Submitting..."},
     "submit.ok": {"zh": "✓ 作業提交成功！", "en": "✓ Assignment submitted!"},
     "submit.draft": {
         "zh": "⚠ 作業已儲存為草稿，可能需要到 Moodle 手動確認提交。",
@@ -119,7 +104,6 @@ _STRINGS: dict[str, dict[str, str]] = {
     # === Sync ===
     "sync.syncing": {"zh": "同步中 — {name}", "en": "Syncing — {name}"},
     "sync.new_assign": {"zh": "★ 新作業: [{course}] {name}", "en": "★ New: [{course}] {name}"},
-    "sync.assign_fail": {"zh": "取得作業資訊失敗: {e}", "en": "Failed to get assignments: {e}"},
     "sync.done": {
         "zh": "✓ 同步完成 — {files} 個新檔案, {assigns} 個新作業",
         "en": "✓ Sync done — {files} new files, {assigns} new assignments",
@@ -139,13 +123,8 @@ _STRINGS: dict[str, dict[str, str]] = {
     # === Setup wizard ===
     "setup.welcome": {"zh": "首次使用，讓我們快速完成設定！", "en": "First time? Let's set things up!"},
     "setup.step_url": {"zh": "Moodle 網址", "en": "Moodle URL"},
-    "setup.step_url_hint": {
-        "zh": "預設為 NYCU E3 平台，直接按 Enter 使用預設值",
-        "en": "Default is NYCU E3. Press Enter to use default.",
-    },
     "setup.step_dir": {"zh": "教材下載目錄", "en": "Download directory"},
     "setup.step_dir_hint": {"zh": "課程教材會下載到這個資料夾", "en": "Course materials will be saved here"},
-    "setup.step_save": {"zh": "儲存設定", "en": "Save config"},
     "setup.config_saved": {"zh": "✓ 設定已儲存至 {path}", "en": "✓ Config saved to {path}"},
     "setup.step_login": {"zh": "登入帳號", "en": "Login"},
     "setup.want_login": {"zh": "現在要登入嗎？", "en": "Login now?"},
@@ -176,77 +155,26 @@ _STRINGS: dict[str, dict[str, str]] = {
     },
 
     # === Common ===
-    "common.not_logged_in": {
-        "zh": "尚未登入，請先執行 e3cli login",
-        "en": "Not logged in. Run e3cli login first.",
-    },
-    "common.no_courses": {"zh": "沒有課程。", "en": "No courses."},
 
     # === Semester ===
-    "sem.current": {"zh": "當期課程 ({sem})", "en": "Current semester ({sem})"},
-    "sem.all_semesters": {"zh": "所有學期", "en": "All semesters"},
     "sem.other": {"zh": "其他", "en": "Other"},
 
     # === Interactive TUI ===
-    "tui.title": {"zh": "E3 互動式介面", "en": "E3 Interactive"},
-    "tui.main_menu": {"zh": "主選單", "en": "Main Menu"},
-    "tui.select_course": {"zh": "選擇課程", "en": "Select course"},
-    "tui.search_hint": {"zh": "輸入課程名稱或代碼搜尋，按 Enter 進入，q 返回", "en": "Type to search, Enter to select, q to go back"},
-    "tui.course_menu": {"zh": "課程選單", "en": "Course Menu"},
-    "tui.materials": {"zh": "教材", "en": "Materials"},
-    "tui.assignments": {"zh": "作業", "en": "Assignments"},
     "tui.grades": {"zh": "成績", "en": "Grades"},
-    "tui.download_all": {"zh": "下載所有教材", "en": "Download all materials"},
-    "tui.back": {"zh": "返回", "en": "Back"},
-    "tui.quit": {"zh": "離開", "en": "Quit"},
     "tui.enter_number": {"zh": "請輸入編號", "en": "Enter number"},
-    "tui.invalid": {"zh": "無效的輸入", "en": "Invalid input"},
     "tui.no_grades": {"zh": "無法取得成績資料", "en": "Cannot retrieve grade data"},
     "tui.grade_item": {"zh": "項目", "en": "Item"},
     "tui.grade_value": {"zh": "成績", "en": "Grade"},
-    "tui.grade_range": {"zh": "範圍", "en": "Range"},
     "tui.grade_pct": {"zh": "百分比", "en": "Percentage"},
-    "tui.file_section": {"zh": "章節", "en": "Section"},
-    "tui.file_name": {"zh": "檔名", "en": "Filename"},
-    "tui.file_size": {"zh": "大小", "en": "Size"},
-    "tui.select_download": {"zh": "輸入編號下載，a 全部下載，q 返回", "en": "Enter number to download, a for all, q to go back"},
     "tui.downloaded": {"zh": "✓ 已下載: {f}", "en": "✓ Downloaded: {f}"},
-    "tui.submit_select": {"zh": "選擇要提交的作業", "en": "Select assignment to submit"},
-    "tui.assign_detail": {"zh": "作業詳情", "en": "Assignment Detail"},
     "tui.assign_desc": {"zh": "作業描述", "en": "Description"},
     "tui.assign_attachments": {"zh": "附件", "en": "Attachments"},
     "tui.assign_no_desc": {"zh": "（無描述）", "en": "(No description)"},
-    "tui.assign_no_attach": {"zh": "（無附件）", "en": "(No attachments)"},
-    "tui.view_detail": {"zh": "輸入編號查看作業詳情，q 返回", "en": "Enter # to view detail, q to go back"},
-    "tui.assign_submit": {"zh": "提交作業", "en": "Submit assignment"},
-    "tui.assign_dl_attach": {"zh": "下載附件", "en": "Download attachments"},
-    "tui.assign_dl_all_attach": {"zh": "下載所有附件", "en": "Download all attachments"},
-    "tui.submit_file_prompt": {"zh": "輸入要上傳的檔案路徑", "en": "Enter file path to upload"},
-    "tui.cwd": {"zh": "當前目錄: {path}", "en": "Current directory: {path}"},
-    "tui.files_in_dir": {"zh": "目錄下的檔案:", "en": "Files in directory:"},
-    "tui.more_files": {"zh": "... 還有 {n} 個檔案 (輸入檔名篩選)", "en": "... {n} more files (type to filter)"},
-    "tui.shell_hint": {"zh": "! 開頭執行終端指令 (例: !ls)，單獨 ! 進入終端模式", "en": "Prefix ! to run shell (e.g. !ls), just ! for shell mode"},
-    "tui.shell_mode": {"zh": "終端模式 — 輸入指令，輸入 exit 或按 Ctrl+D 返回 e3cli", "en": "Shell mode — type commands, type exit or Ctrl+D to return"},
-    "tui.confirm_submit": {"zh": "確認提交 {f} 到 {a}？", "en": "Submit {f} to {a}?"},
-    "tui.submit_cancelled": {"zh": "已取消提交", "en": "Submission cancelled"},
-    "tui.press_enter": {"zh": "Enter/← 返回", "en": "Enter/← to go back"},
-    "tui.new_assign_alert": {"zh": "🔔 有 {n} 個新作業！", "en": "🔔 {n} new assignment(s)!"},
-    "tui.sync_courses": {"zh": "同步課程", "en": "Sync courses"},
-    "tui.select_sync": {"zh": "選擇要同步的課程", "en": "Select courses to sync"},
 
     # === Download updated ===
-    "dl.current_only": {
-        "zh": "預設只下載當期課程。使用 --all 下載所有學期。",
-        "en": "Downloading current semester only. Use --all for all semesters.",
-    },
     "dl.select_prompt": {"zh": "選擇要下載的課程（輸入編號，逗號分隔）", "en": "Select courses to download (enter numbers, comma-separated)"},
 
     # === Sync updated ===
-    "sync.current_only": {
-        "zh": "預設只同步當期課程。使用 --all 同步所有學期。",
-        "en": "Syncing current semester only. Use --all for all semesters.",
-    },
-    "sync.select_prompt": {"zh": "選擇要同步的課程（輸入編號，逗號分隔）", "en": "Select courses to sync (enter numbers, comma-separated)"},
 
     # === CLI new ===
     "cli.interactive": {"zh": "互動式介面", "en": "Interactive mode"},
@@ -255,8 +183,6 @@ _STRINGS: dict[str, dict[str, str]] = {
     "cli.announcements": {"zh": "查看公告", "en": "View announcements"},
 
     # === Course intro ===
-    "course.intro": {"zh": "課程簡介", "en": "Course Intro"},
-    "course.no_intro": {"zh": "（無課程簡介）", "en": "(No course intro)"},
 
     # === Members ===
     "members.title": {"zh": "課程成員", "en": "Course Members"},
@@ -266,27 +192,20 @@ _STRINGS: dict[str, dict[str, str]] = {
     "members.teacher": {"zh": "教師", "en": "Teacher"},
     "members.student": {"zh": "學生", "en": "Student"},
     "members.total": {"zh": "共 {n} 位成員", "en": "{n} members total"},
-    "members.select_msg": {"zh": "輸入編號發送訊息，q 返回", "en": "Enter # to message, q to go back"},
     "members.opt_course": {"zh": "課程名稱（模糊匹配）", "en": "Course name (fuzzy match)"},
 
     # === Messages ===
-    "msg.to": {"zh": "收件人: {name}", "en": "To: {name}"},
     "msg.content_prompt": {"zh": "訊息內容（空行結束）", "en": "Message content (empty line to finish)"},
-    "msg.confirm": {"zh": "確認發送？", "en": "Confirm send?"},
     "msg.sent": {"zh": "✓ 訊息已發送", "en": "✓ Message sent"},
-    "msg.failed": {"zh": "✗ 發送失敗: {e}", "en": "✗ Send failed: {e}"},
-    "msg.cancelled": {"zh": "已取消", "en": "Cancelled"},
     "msg.opt_to": {"zh": "收件人 user ID", "en": "Recipient user ID"},
     "msg.opt_text": {"zh": "訊息內容", "en": "Message text"},
 
     # === Announcements ===
     "announce.title": {"zh": "公告", "en": "Announcements"},
-    "announce.no_forum": {"zh": "找不到公告論壇", "en": "No announcement forum found"},
     "announce.empty": {"zh": "沒有公告", "en": "No announcements"},
     "announce.col_title": {"zh": "標題", "en": "Title"},
     "announce.col_author": {"zh": "發佈者", "en": "Author"},
     "announce.col_date": {"zh": "日期", "en": "Date"},
-    "announce.view_detail": {"zh": "輸入編號查看內容，q 返回", "en": "Enter # to view, q to go back"},
     "announce.opt_course": {"zh": "課程名稱（模糊匹配）", "en": "Course name (fuzzy match)"},
 
     # === Profile ===
@@ -300,22 +219,11 @@ _STRINGS: dict[str, dict[str, str]] = {
     "profile.empty": {"zh": "沒有儲存的帳號。使用 e3cli login --save 登入。", "en": "No profiles. Run e3cli login --save to create one."},
     "profile.confirm_remove": {"zh": "確認刪除 profile {name}？", "en": "Remove profile {name}?"},
     "profile.removed": {"zh": "✓ 已刪除 {name}", "en": "✓ Removed {name}"},
-    "profile.select": {"zh": "選擇帳號", "en": "Select profile"},
-    "profile.add_new": {"zh": "新增帳號", "en": "Add new profile"},
-    "profile.edit": {"zh": "編輯帳號", "en": "Edit profile"},
-    "profile.delete": {"zh": "刪除帳號", "en": "Delete profile"},
     "profile.switch": {"zh": "切換到此帳號", "en": "Switch to this profile"},
-    "profile.manage": {"zh": "管理帳號: {name}", "en": "Manage profile: {name}"},
-    "profile.edit_success": {"zh": "✓ 帳號 {name} 已更新", "en": "✓ Profile {name} updated"},
-    "profile.confirm_delete": {"zh": "確定要刪除帳號 {name}？此操作無法復原。", "en": "Delete profile {name}? This cannot be undone."},
-    "profile.deleted": {"zh": "✓ 已刪除帳號 {name}", "en": "✓ Profile {name} deleted"},
-    "profile.cannot_delete_active": {"zh": "無法刪除目前使用中的帳號，請先切換到其他帳號。", "en": "Cannot delete the active profile. Switch to another profile first."},
-    "profile.url_hint": {"zh": "輸入 Moodle 網址（不同學校可輸入不同網址），直接 Enter 使用預設", "en": "Enter Moodle URL (different schools use different URLs). Press Enter for default."},
     "profile.col_url": {"zh": "Moodle 網址", "en": "Moodle URL"},
     "profile.url_checking": {"zh": "正在驗證網址...", "en": "Validating URL..."},
     "profile.url_ok": {"zh": "✓ 網址有效", "en": "✓ URL is valid"},
     "profile.url_invalid": {"zh": "✗ 無法連線到此網址: {reason}", "en": "✗ Cannot connect to this URL: {reason}"},
-    "profile.url_retry": {"zh": "請重新輸入網址", "en": "Please re-enter the URL"},
     "profile.url_sso_only": {
         "zh": "⚠ 此學校的 Moodle 僅支援 SSO 登入，目前 e3cli 尚不支援。",
         "en": "⚠ This school's Moodle only supports SSO login, which e3cli does not support yet.",
@@ -324,18 +232,9 @@ _STRINGS: dict[str, dict[str, str]] = {
         "zh": "仍要繼續嗎？",
         "en": "Continue anyway?",
     },
-    "profile.token_invalid": {
-        "zh": "帳號 {name} 的 token 已失效 ({url})，請執行 e3cli login --refresh 重新登入。",
-        "en": "Token for profile {name} is invalid ({url}). Run e3cli login --refresh to re-login.",
-    },
 
     # === Edit submission ===
-    "edit.title": {"zh": "編輯提交", "en": "Edit Submission"},
     "edit.current_files": {"zh": "目前已繳交的檔案:", "en": "Currently submitted files:"},
-    "edit.no_files": {"zh": "（尚未繳交任何檔案）", "en": "(No files submitted yet)"},
-    "edit.action_prompt": {"zh": "r=重新上傳覆蓋, q=返回", "en": "r=re-upload (overwrite), q=go back"},
-    "edit.reupload": {"zh": "重新上傳（將覆蓋現有檔案）", "en": "Re-upload (will overwrite existing files)"},
-    "edit.success": {"zh": "✓ 已重新提交", "en": "✓ Re-submitted successfully"},
 }
 
 
@@ -395,3 +294,8 @@ def t(key: str, **kwargs) -> str:
     if kwargs:
         text = text.format(**kwargs)
     return text
+
+
+def L(zh: str, en: str) -> str:
+    """就地寫中英兩句。只用一次的介面文字用這個；多處共用的才放進 _STRINGS。"""
+    return zh if get_lang() == "zh" else en

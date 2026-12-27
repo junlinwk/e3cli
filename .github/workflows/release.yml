@@ -112,7 +112,7 @@ jobs:
 
           # Resolve ALL transitive dependencies
           seen = set()
-          queue = ["typer", "requests", "rich"]
+          queue = ["typer", "requests", "rich", "textual", "linkify-it-py"]
           resources = []
 
           while queue:

@@ -68,14 +68,12 @@ class Database:
 
     # --- 已下載檔案 ---
 
-    def is_downloaded(self, course_id: int, module_id: int, filename: str, time_modified: int) -> bool:
-        """檢查檔案是否已下載且未更新。"""
-        row = self.conn.execute(
-            "SELECT time_modified FROM downloaded_files "
-            "WHERE course_id=? AND module_id=? AND filename=?",
+    def get_download(self, course_id: int, module_id: int, filename: str) -> sqlite3.Row | None:
+        """某個檔案的下載紀錄，沒有則為 None。"""
+        return self.conn.execute(
+            "SELECT * FROM downloaded_files WHERE course_id=? AND module_id=? AND filename=?",
             (course_id, module_id, filename),
         ).fetchone()
-        return row is not None and row["time_modified"] >= time_modified
 
     def record_download(
         self, course_id: int, module_id: int, filename: str,

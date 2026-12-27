@@ -1,5 +1,4 @@
-"""Allow running as `python -m e3cli`."""
+from e3cli.cli import main
 
-from e3cli.cli import app
-
-app()
+if __name__ == "__main__":
+    main()

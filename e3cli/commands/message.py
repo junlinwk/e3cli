@@ -2,64 +2,31 @@
 
 from __future__ import annotations
 
-import typer
-from rich.console import Console
+import sys
 
-from e3cli.api.messages import send_message
-from e3cli.commands._common import get_client
+import typer
+
+from e3cli.commands._common import commit, console, emit, json_mode, json_option, yes_option
+from e3cli.core import E3
 from e3cli.i18n import t
 
-console = Console()
-app = typer.Typer()
 
-
-@app.callback(invoke_without_command=True)
 def message(
     to: int = typer.Argument(..., help=t("msg.opt_to")),
     text: str = typer.Argument(None, help=t("msg.opt_text")),
+    yes: bool = yes_option(),
+    json_: bool = json_option(),
 ):
-    """Send a message to a Moodle user."""
-    client = get_client()
-
-    # 如果沒有提供文字，互動式輸入
-    if not text:
+    """Send a message to a Moodle user (asks first; --yes skips the question)."""
+    if not text and sys.stdin.isatty() and not json_mode():
         console.print(f"[dim]{t('msg.content_prompt')}[/dim]")
         lines = []
-        while True:
-            try:
-                line = input()
-                if line == "":
-                    break
+        try:
+            while line := input():
                 lines.append(line)
-            except (EOFError, KeyboardInterrupt):
-                break
+        except EOFError:
+            pass
         text = "\n".join(lines)
-
-    if not text.strip():
-        console.print(f"[dim]{t('msg.cancelled')}[/dim]")
-        raise typer.Exit()
-
-    # 確認
-    console.print(f"\n[dim]{t('msg.to', name=str(to))}[/dim]")
-    console.print("[dim]───[/dim]")
-    console.print(text)
-    console.print("[dim]───[/dim]")
-    confirm = typer.confirm(t("msg.confirm"), default=True)
-
-    if not confirm:
-        console.print(f"[dim]{t('msg.cancelled')}[/dim]")
-        raise typer.Exit()
-
-    try:
-        result = send_message(client, to, text)
-        # 檢查回傳
-        if result and isinstance(result, list):
-            err = result[0].get("errormessage", "")
-            if err:
-                console.print(f"[red]{t('msg.failed', e=err)}[/red]")
-            else:
-                console.print(f"[green]{t('msg.sent')}[/green]")
-        else:
-            console.print(f"[green]{t('msg.sent')}[/green]")
-    except Exception as e:
-        console.print(f"[red]{t('msg.failed', e=str(e))}[/red]")
+    result = commit(E3.open().plan_message(to, text or ""), yes)
+    if not emit(result):
+        console.print(f"[green]{t('msg.sent')}[/green]")

@@ -41,8 +41,13 @@ e3cli members -c "OS"
 # Send message to a user
 e3cli message <USER_ID> "message text"
 
-# Submit assignment
+# Grades, quizzes
+e3cli grades -c "OS"
+e3cli quizzes
+
+# Submit assignment: prints a preview and exits 3; add --yes to really send
 e3cli submit <ASSIGNMENT_ID> <FILE_PATH>
+e3cli submit <ASSIGNMENT_ID> <FILE_PATH> --yes
 
 # Re-submit (overwrite) — same command, overwrites previous
 e3cli submit <ASSIGNMENT_ID> <NEW_FILE_PATH>
@@ -53,8 +58,8 @@ e3cli profile use <name>           # switch profile (also switches Moodle URL)
 e3cli profile remove <name>        # remove a profile
 e3cli login --profile <name> --url <moodle-url> --save  # add profile for different school
 
-# Interactive mode (arrow keys)
-e3cli i
+# Full-screen interface (for the user)
+e3cli
 
 # Token expired?
 e3cli login --refresh
@@ -67,6 +72,19 @@ e3cli skill uninstall              # remove
 ```
 
 > **First run:** if `~/.e3cli/config.toml` doesn't exist, ANY `e3cli <cmd>` launches the interactive setup wizard. The wizard is 6 steps (Moodle URL → semester format → download dir → alias → login → AI agent skill install). After completion, re-run the original command.
+
+## Code layout
+
+| File | Role |
+|------|------|
+| `e3cli/core.py` | Queries, write plans (`Plan`), downloads. Prints nothing, asks nothing |
+| `e3cli/commands/` | Text commands on top of `core`; every write goes through `commit()` |
+| `e3cli/tui.py`, `tui.tcss` | Full-screen interface (Textual); every write goes through `ConfirmScreen` |
+| `tests/fake_moodle.py` | Fake server; tests never touch the real config or site |
+
+- The token equals the user's login. Only send it to URLs that pass `MoodleClient.is_own_url`, and never print request URLs.
+- Use `L("中文", "English")` for one-off UI text; both languages are required.
+- A new runtime dependency must also be added to the `queue` list in `.github/workflows/release.yml`, or the Homebrew build will miss it.
 
 ## Workflow: When a New Assignment is Detected
 
