@@ -54,6 +54,7 @@ jobs:
 
       - name: Generate formula with all transitive dependencies
         run: |
+          pip install --quiet --dry-run --ignore-installed --report deps.json .
           python3 - "${{ github.repository }}" "${{ github.ref_name }}" << 'PYSCRIPT'
           import json, re, sys, time, urllib.request
 
@@ -110,27 +111,19 @@ jobs:
           if not self_info["has_wheel"]:
               print(f"WARNING: no wheel for e3cli {e3cli_version}; formula will use sdist and be slow", file=sys.stderr)
 
-          # Resolve ALL transitive dependencies
-          seen = set()
-          queue = ["typer", "requests", "rich", "textual", "linkify-it-py"]
+          # Every dependency at the version pip picked, so the limits in pyproject.toml
+          # apply. Homebrew installs them with --no-deps: one without a universal wheel
+          # would be compiled on the user's machine, so stop here instead.
+          report = json.load(open("deps.json"))
           resources = []
-
-          while queue:
-              pkg = queue.pop(0)
-              key = re.sub(r'[-_.]+', '_', pkg).lower()
-              if key in seen:
+          for item in report["install"]:
+              name, version = item["metadata"]["name"], item["metadata"]["version"]
+              if name == "e3cli":
                   continue
-              seen.add(key)
-              info = get_info(pkg)
-              if info is None:
-                  print(f"WARNING: Could not resolve {pkg}", file=sys.stderr)
-                  continue
-              if info["url"]:
-                  resources.append(info)
-              for d in info["deps"]:
-                  dk = re.sub(r'[-_.]+', '_', d).lower()
-                  if dk not in seen:
-                      queue.append(d)
+              info = get_info(name, version=version)
+              if info is None or not info["has_wheel"]:
+                  sys.exit(f"FATAL: {name} {version} has no universal wheel; limit it in pyproject.toml")
+              resources.append(info)
 
           # Build formula — main package URL points to PyPI wheel (NOT GitHub source
           # tarball). This avoids brew triggering pip's build-isolation flow on install.
